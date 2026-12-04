@@ -1,0 +1,1616 @@
+CISCO PACKET TRACER — EXPANDED STEP-BY-STEP LAB MANUAL
+CL3001 COMPUTER NETWORKS LAB FINAL
+
+VERSION 2 — CLEAR NUMBERED INSTRUCTIONS
+======================================================================
+
+HOW TO USE THIS MANUAL
+1. Read the task's GOAL and ADDRESS PLAN before placing anything.
+2. Build the topology in Logical view.
+3. Connect devices using the exact cable and ports stated.
+4. Configure PCs and servers before testing.
+5. Configure router/switch CLI only after the physical topology is ready.
+6. Test in small stages. Do not wait until the end to discover a bad link.
+7. Use Simulation only after the task works in Realtime, unless the task
+   specifically asks you to inspect packets.
+8. Save your .pkt file after every successful major stage.
+
+IMPORTANT
+- Device names and interface names may differ slightly by Packet Tracer model.
+  If the task says Fa0/0 but your router shows GigabitEthernet0/0, use the
+  actual available interface consistently throughout that task.
+- Do not skip "no shutdown" on router interfaces.
+- On a serial connection, set clock rate 64000 on the DCE end only.
+- A first ping may fail while ARP learns MAC addresses. Retry once.
+- Switch ports may remain amber briefly because of Spanning Tree. Wait about
+  30 seconds for them to become green.
+- Commands below are entered in the router/switch CLI, not on a PC command
+  prompt, unless the step explicitly says PC -> Desktop -> Command Prompt.
+
+======================================================================
+PART A — PACKET TRACER CONTROLS YOU WILL USE IN EVERY LAB
+======================================================================
+
+A1. Start a new topology
+1. Open Cisco Packet Tracer.
+2. Select File -> New if an old topology is already open.
+3. At the top-right of the workspace, select Logical.
+4. Keep the workspace empty while you identify the devices needed.
+5. Save the project early: File -> Save As -> choose a folder and filename.
+
+A2. Place devices
+1. Look at the bottom-left device category panel.
+2. Select End Devices to place PCs, laptops and servers.
+3. Select Network Devices -> Hubs to place a hub.
+4. Select Network Devices -> Switches to place a switch (2950/2960 where
+   the task permits).
+5. Select Network Devices -> Routers to place the required router model.
+6. Click the exact device icon in the lower device list.
+7. Move the pointer into the white workspace and click once to place it.
+8. Repeat until every device in the layout is present.
+9. To rename a device, click it and use Config -> Display Name (or click its
+   displayed label if your Packet Tracer version allows direct editing).
+
+A3. Connect devices
+1. Click the lightning-bolt Connections category at the bottom-left.
+2. Select the required cable type. Do not use Automatically Choose unless
+   your instructor permits it; choosing manually prevents wrong-cable errors.
+3. Click the first device.
+4. Select the exact port named in the task.
+5. Click the second device.
+6. Select its exact port.
+7. Repeat for every cable.
+8. Wait for link lights to settle. Green normally means the link is ready.
+9. If a link is red, check the cable, port selection, device power and interface
+   state. If amber, wait for spanning-tree convergence before changing anything.
+
+CABLE QUICK REFERENCE
+- Straight-through: PC-to-switch, PC-to-hub, router-to-switch.
+- Crossover: PC-to-PC, switch-to-switch, hub-to-switch, and PC-to-router
+  under the same-type rule used in this lab guide.
+- Serial DCE/DTE: router-to-router serial connection.
+- For a serial cable, the DCE end is identified by the small clock symbol.
+  The clock rate command belongs on that end.
+
+A4. Configure a PC's IPv4 settings
+1. Click the PC.
+2. Select Desktop.
+3. Open IP Configuration.
+4. Select Static when the task gives fixed addresses.
+5. Enter the IPv4 address exactly as written.
+6. Enter the subnet mask exactly as written.
+7. Enter the Default Gateway only when the task has a router gateway.
+8. Enter the DNS Server only when the task uses DNS.
+9. Close the window after checking every field.
+10. Repeat separately on every PC. Do not give two devices the same IP.
+
+A5. Configure a server's IP
+1. Click the Server.
+2. Select Desktop -> IP Configuration.
+3. Choose Static.
+4. Enter the server IP and subnet mask from the task.
+5. Enter a gateway only if a router exists in that server's LAN.
+6. Enter a DNS address if the server needs to use a DNS service.
+7. Keep a note of the server IP; clients will use it in service settings.
+
+A6. Enter router or switch commands
+1. Click the router or switch.
+2. Open the CLI tab.
+3. If the initial configuration dialog appears, answer no and press Enter.
+4. At a prompt ending in >, type enable and press Enter.
+5. At a prompt ending in #, type configure terminal and press Enter.
+6. Enter the interface, addressing, routing or service commands exactly.
+7. Press Enter after each command.
+8. Use exit to leave an interface or configuration section.
+9. Use end to return to privileged EXEC mode.
+10. Verify with the show command specified in the task.
+11. If a command is rejected, check spelling, interface name and current mode.
+
+A7. Test connectivity
+1. Click a PC.
+2. Select Desktop -> Command Prompt.
+3. Type ping followed by the destination IP. Example: ping 192.168.1.2
+4. Press Enter and read the result.
+5. First ping may time out because ARP is resolving the destination MAC.
+6. Run the same ping a second time.
+7. Test in this order:
+   a. PC to another PC on the same LAN.
+   b. PC to its default gateway.
+   c. PC to a remote LAN host.
+8. If step (a) fails, troubleshoot local addressing/cabling/VLAN.
+9. If (a) works but (b) fails, troubleshoot the gateway/router interface.
+10. If (b) works but (c) fails, troubleshoot routing and the return route.
+
+A8. Use Add Simple PDU (envelope)
+1. Stay in Realtime mode.
+2. Click the envelope icon (Add Simple PDU).
+3. Click the source PC.
+4. Click the destination PC.
+5. Read the result in the lower-right panel.
+6. Successful means the test PDU reached its destination.
+7. If it fails, use the PC Command Prompt ping test to get clearer feedback.
+
+A9. Use Simulation mode
+1. Click Simulation near the bottom-right of the workspace.
+2. Open Edit Filters.
+3. Click All/None to clear the selection.
+4. Tick only the protocol needed for the current task, such as ICMP, DNS,
+   HTTP, HTTPS, SMTP, POP3 or FTP.
+5. Generate the traffic again from the PC or with Add Simple PDU.
+6. Click Capture/Forward to move one event at a time.
+7. Use the Play button if you want the events to run automatically.
+8. Click an event in the Event List to inspect it.
+9. Open OSI Model to see processing by layer.
+10. Open Inbound PDU Details or Outbound PDU Details to inspect packet fields.
+11. Return to Realtime when you have finished observing the packet flow.
+
+A10. Save and clean up
+1. Use File -> Save regularly.
+2. Use File -> Save As when creating a separate copy for another task.
+3. Use Clear Event List to remove old Simulation events.
+4. Use the Delete tool (red X) to remove an unwanted cable or device.
+5. Delete a test PDU if it is cluttering the workspace.
+6. Do not delete a working cable just because its port is amber; wait first.
+
+======================================================================
+PART B — INDIVIDUAL LABS
+======================================================================
+
+
+======================================================================
+TASK 0 — DETAILED PROCEDURE
+======================================================================
+DETAILED PROCEDURE
+1. Follow the task's numbered configuration and verification sequence.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 0 : PACKET TRACER BASICS
+==============================================================================
+SCREEN
+  - Bottom-left box: device TYPE (End Devices, Network Devices, Connections).
+  - Bottom box next to it: the exact device (PC, Server, Hub, Switch 2960,
+    Router, etc.).
+  - Workspace: click once on a device, then click on the workspace to place it.
+  - Top-right of the workspace: switch between Logical and Physical view,
+    and between Realtime and Simulation.
+  - Bottom-right: the PDU toolbar (envelope = Add Simple PDU).
+
+PLACE A DEVICE
+  1. Logical view. Choose End Devices -> click a PC -> click the workspace.
+  2. Choose Network Devices -> Hubs / Switches / Routers -> place them.
+
+PUT A CABLE
+  1. Choose Connections (the lightning symbol).
+  2. Choose the cable type:
+       Straight-through : PC <-> switch/hub, router <-> switch.
+       Crossover        : PC <-> PC, switch <-> switch, hub <-> switch,
+                          PC <-> router (router port to PC).
+                          [Router to PC = crossover is the same-type rule.]
+       Serial (DCE/DTE) : router <-> router serial link.
+  3. Click the first device and choose its port; click the second device
+     and choose its port.
+  (Cable rule: unlike devices = straight-through; like devices = crossover.)
+
+PORT LIGHT COLOURS
+  Amber switch port = switch is learning (Spanning Tree Protocol wait).
+  Wait about 30 seconds until it turns green. Green = ready.
+  Red = no link/broken. Hover on a link or device to see details.
+
+SET AN IP ON A PC
+  Click the PC -> Desktop -> IP Configuration -> choose Static -> type
+  IP address, subnet mask, default gateway (if needed) and DNS (if needed).
+  Alternative: click PC -> Config -> FastEthernet0 and type there.
+  Config -> Settings lets you rename and set gateway/DNS.
+  FastEthernet0 also lets you set speed and duplex (Auto negotiates).
+
+REALTIME vs SIMULATION
+  Realtime: things happen at once. Use the envelope (Add Simple PDU) ->
+  click source PC then destination PC. Look for "Successful".
+  Simulation: you step through each packet.
+    1. Click Simulation (bottom-right of the workspace).
+    2. Click Edit Filters -> All/None -> tick only the protocols you want
+       (ICMP, DNS, HTTP, SMTP, POP3, FTP...).
+    3. Send the traffic (PDU or command).
+    4. Click Capture/Forward to step (or the play button).
+    5. Click a coloured packet/event in the list to open details: the OSI
+       Model tab and Inbound/Outbound PDU Details.
+
+CLEAN UP
+  - Delete the test PDU; power-cycle devices (power off/on) and wait for links.
+  - "Clear Event List" clears the display. "Preview Previous Events" replays.
+  - Use the Delete tool (red X) to remove a link.
+  - File -> Save As: saves your .pkt topology. SAVE OFTEN.
+
+======================================================================
+TASK 1 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place PC0, PC1, PC2 and PC3 in the workspace.
+2. Place one generic hub and one 2950/2960 switch.
+3. Arrange PC0 and PC1 near the hub; arrange PC2 and PC3 near the switch.
+4. Choose Connections -> Copper Straight-Through.
+5. Connect PC0 FastEthernet0 to Hub0 port 0.
+6. Connect PC1 FastEthernet0 to Hub0 port 1.
+7. Connect PC2 FastEthernet0 to Switch0 Fa0/1.
+8. Connect PC3 FastEthernet0 to Switch0 Fa0/2.
+9. Choose Connections -> Copper Cross-Over.
+10. Connect Hub0 port 5 to Switch0 Fa0/4.
+11. Configure PC0 with 172.16.1.10 and mask 255.255.0.0.
+12. Configure PC1 with 172.16.1.11 and mask 255.255.0.0.
+13. Configure PC2 with 172.16.1.12 and mask 255.255.0.0.
+14. Configure PC3 with 172.16.1.13 and mask 255.255.0.0.
+15. Leave gateway and DNS blank; this is one LAN and no router is used.
+16. Wait for switch links to turn green.
+17. From PC0, open Desktop -> Command Prompt and run ping 172.16.1.13.
+18. Retry once if the first request times out.
+19. In Realtime, optionally use Add Simple PDU from PC0 to PC3.
+20. In Simulation, filter ICMP, send again and inspect each event.
+CHECK: PC0 must receive replies from PC3.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 1 : BUILD YOUR FIRST LAN (HUB + SWITCH + 4 HOSTS) AND PING
+==============================================================================
+GOAL: PC0 can ping PC3.
+ADDRESSES (all mask 255.255.0.0):
+  PC0 172.16.1.10    PC1 172.16.1.11    PC2 172.16.1.12    PC3 172.16.1.13
+
+LAYOUT
+  PC0 and PC1 -> Hub0 (hub ports 0 and 1)   [straight-through]
+  PC2 and PC3 -> Switch0 (Fa0/1 and Fa0/2)  [straight-through]
+  Hub0 port 5 <-> Switch0 Fa0/4             [CROSSOVER cable]
+  (A laptop can be the fourth host.)
+
+STEPS
+  1. Logical view. End Devices -> place four hosts (PC0..PC3).
+  2. Network Devices -> Hubs -> place Hub0 (generic hub).
+     Network Devices -> Switches -> place a 2950 or 2960 -> Switch0.
+  3. Connections -> Straight-through. Connect:
+       PC0 -> Hub0 port 0     PC1 -> Hub0 port 1
+       PC2 -> Switch0 Fa0/1   PC3 -> Switch0 Fa0/2
+  4. Connections -> Crossover. Connect Hub0 port 5 <-> Switch0 Fa0/4.
+  5. On every PC: Desktop -> IP Configuration -> Static.
+       PC0: 172.16.1.10 / 255.255.0.0
+       PC1: 172.16.1.11 / 255.255.0.0
+       PC2: 172.16.1.12 / 255.255.0.0
+       PC3: 172.16.1.13 / 255.255.0.0
+     (No gateway needed - all in one network.)
+  6. Wait until the switch lights are green (about 30 seconds).
+  7. Realtime: click Add Simple PDU (envelope) -> click PC0 -> click PC3.
+     Bottom-right panel must say "Successful".
+  8. Simulation: Edit Filters -> All/None -> tick ICMP only. Send the PDU
+     again. Step with Capture/Forward. Click events to see OSI layers and
+     PDU details.
+
+EXPECTED: ping is successful. The first ping may fail while ARP finds the
+MAC and STP finishes. Wait and try again.
+
+IF IT FAILS
+  - Amber switch port? Wait ~30 seconds.
+  - Wrong cable? Hub-to-switch must be crossover.
+  - Check each IP and mask by hovering the PC.
+
+WHAT TO SAY: "A hub repeats the signal to all its other ports (half duplex).
+A switch learns MAC addresses and forwards only to the right port."
+
+======================================================================
+TASK 2 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place PC0 and PC1.
+2. Choose Connections -> Copper Cross-Over.
+3. Click PC0 -> select FastEthernet0.
+4. Click PC1 -> select FastEthernet0.
+5. Open PC0 -> Desktop -> IP Configuration -> Static.
+6. Enter IP 192.168.1.1 and mask 255.255.255.0.
+7. Open PC1 and enter IP 192.168.1.2 and mask 255.255.255.0.
+8. Leave gateway and DNS blank.
+9. Open PC0 -> Desktop -> Command Prompt.
+10. Run ping 192.168.1.2.
+11. If it fails, check both ends use FastEthernet0, the cable is crossover,
+    and both IPs are in the same /24 network.
+CHECK: PC0 receives replies from PC1.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 2 : TWO PCs DIRECTLY WITH A CROSSOVER CABLE
+==============================================================================
+  1. Place two PCs.
+  2. Connections -> Crossover. PC0 FastEthernet0 <-> PC1 FastEthernet0.
+  3. PC0: 192.168.1.1/255.255.255.0 ; PC1: 192.168.1.2/255.255.255.0
+     (any matching pair on the same network works).
+  4. PC0 -> Desktop -> Command Prompt -> ping 192.168.1.2.
+EXPECTED: reply. (Same device types -> crossover.)
+
+======================================================================
+TASK 3 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place three PCs, one Server and one Switch.
+2. Select Copper Straight-Through.
+3. Connect each PC FastEthernet0 to a separate switch port.
+4. Connect Server FastEthernet0 to another switch port.
+5. Configure Server -> Desktop -> IP Configuration -> Static.
+6. Enter 192.168.1.1 with mask 255.255.255.0.
+7. Open Server -> Services -> DHCP.
+8. Set DHCP Service to ON.
+9. Enter Pool Name MyPool.
+10. Enter Default Gateway 0.0.0.0 because this example has no router.
+11. Enter DNS Server 0.0.0.0 because this example has no DNS server.
+12. Enter Start IP Address 192.168.1.2.
+13. Enter Subnet Mask 255.255.255.0.
+14. Set Maximum Number of Users to 3.
+15. Click Add (or Save, depending on Packet Tracer version).
+16. Open PC0 -> Desktop -> IP Configuration -> DHCP.
+17. Wait for the address fields to populate.
+18. Repeat the DHCP selection on PC1 and PC2.
+19. Confirm the PCs receive three different addresses from 192.168.1.2
+    through 192.168.1.4.
+20. From one PC, run ping 192.168.1.1.
+21. If a PC shows 0.0.0.0 or an APIPA address, recheck DHCP Service,
+    pool range, free leases and the PC-to-switch cable.
+CHECK: all three PCs have different leases and can ping the server.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 3 : DHCP SERVER AND THREE PCs
+==============================================================================
+GOAL: Three PCs get addresses from .2 to .4 automatically.
+
+STEPS
+  1. Place: 3 PCs, 1 Server, 1 Switch. Connect all with straight-through
+     cables to the switch.
+  2. Server -> Desktop -> IP Configuration -> Static:
+       IP 192.168.1.1   Mask 255.255.255.0
+  3. Server -> Services -> DHCP -> turn Service ON.
+  4. Create the pool:
+       Pool Name:        MyPool
+       Default Gateway:  0.0.0.0   (single LAN, no router)
+       DNS Server:       0.0.0.0   (no DNS server)
+       Start IP address: 192.168.1.2
+       Subnet Mask:      255.255.255.0
+       Maximum Number of Users: 3
+     Click Add (or Save).
+     (If your topology HAS a router, put its local IP in Default Gateway.
+      If it has a DNS server, put that server's IP in DNS Server.)
+  5. On each PC: Desktop -> IP Configuration -> click DHCP. Wait a moment.
+     Look at the IP and mask it receives.
+  6. On one PC: Desktop -> Command Prompt -> ping 192.168.1.1.
+
+EXPECTED: PCs receive different addresses between .2 and .4 and reach the
+server.
+
+IF NO LEASE: check the cable, the DHCP service is On, and free addresses
+remain in the pool.
+
+HOW IT WORKS (DORA)
+  Discover -> Offer -> Request -> ACK. The first search is a broadcast.
+  Server UDP 67, client UDP 68. The address is lent for a period called a
+  lease.
+
+======================================================================
+TASK 4 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place PC0, PC2, Switch A, Switch B and one router.
+2. Connect PC0 to Switch A using straight-through.
+3. Connect Switch A to router Fa0/0 using straight-through.
+4. Connect router Fa0/1 to Switch B using straight-through.
+5. Connect Switch B to PC2 using straight-through.
+6. Configure PC0: 10.10.10.5 / 255.0.0.0 / gateway 10.10.10.1.
+7. Configure PC2: 172.16.10.20 / 255.255.0.0 / gateway 172.16.10.1.
+8. Open router CLI. Answer no to the initial dialog if it appears.
+9. Enter enable, then configure terminal.
+10. Enter interface fa0/0.
+11. Enter ip address 10.10.10.1 255.0.0.0.
+12. Enter no shutdown, then exit.
+13. Enter interface fa0/1.
+14. Enter ip address 172.16.10.1 255.255.0.0.
+15. Enter no shutdown, then end.
+16. Run show ip interface brief.
+17. Confirm Fa0/0 and Fa0/1 show up/up.
+18. From PC0 ping 10.10.10.1 to test its local gateway.
+19. From PC0 ping 172.16.10.20 to test routing to the right LAN.
+20. If local gateway ping works but remote ping fails, verify PC2 gateway,
+    router Fa0/1 address/mask and both router interfaces are up.
+CHECK: both gateway and remote-PC pings succeed.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 4 : CONNECT TWO LANs WITH ONE ROUTER
+==============================================================================
+LAYOUT: PC0 -- Switch A -- Router(Fa0/0 | Fa0/1) -- Switch B -- PC2
+  Left LAN 10.0.0.0/8 (router Fa0/0 = 10.10.10.1)
+  Right LAN 172.16.0.0/16 (router Fa0/1 = 172.16.10.1)
+
+STEPS
+  1. Place 2 PCs (at least), 2 switches, 1 router.
+  2. Straight-through: PC0 -> Switch A, Switch A -> Router Fa0/0,
+     Switch B -> Router Fa0/1, PC2 -> Switch B.
+  3. PC0: IP 10.10.10.5, mask 255.0.0.0, gateway 10.10.10.1.
+     (Other left PC: 10.10.10.6.)
+  4. PC2: IP 172.16.10.20, mask 255.255.0.0, gateway 172.16.10.1.
+     (Other right PC: 172.16.10.21.)
+  5. Router -> CLI. If asked about the initial dialog, type no. Then type:
+       enable
+       configure terminal
+       interface fa0/0
+        ip address 10.10.10.1 255.0.0.0
+        no shutdown
+       exit
+       interface fa0/1
+        ip address 172.16.10.1 255.255.0.0
+        no shutdown
+       end
+  6. Type:  show ip interface brief   -> both ports must be up/up.
+  7. PC0: ping 10.10.10.1, then ping 172.16.10.20.
+
+EXPECTED: both succeed (router knows both directly connected networks).
+IF FAIL: PC gateway wrong? "no shutdown" missing? mask wrong? Wait for the
+switch ports to turn green.
+
+======================================================================
+TASK 5 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place one PC, one Server and one Switch.
+2. Connect PC FastEthernet0 and Server FastEthernet0 to the switch with
+   straight-through cables.
+3. Set Server IP to 35.0.0.1 and mask to 255.0.0.0.
+4. Set PC IP to 35.0.0.2 and mask to 255.0.0.0.
+5. On the PC, set DNS Server to 35.0.0.1.
+6. Open Server -> Services -> DNS and switch DNS to ON.
+7. In the DNS record area, select/add an A record.
+8. Enter Name fast-ai and Address 35.0.0.1; click Add.
+9. Add a CNAME record with Name fast and Target/Server fast-ai; click Add.
+10. Open Server -> Services -> HTTP.
+11. Turn HTTP ON. Turn HTTPS ON as well if the task requests it.
+12. On the PC open Desktop -> Web Browser.
+13. Enter http://fast-ai and click Go.
+14. Confirm the server web page appears.
+15. Replace the address with http://fast and click Go.
+16. In Simulation, filter DNS and HTTP, repeat the browser request and step
+    through DNS query/answer followed by HTTP request/response.
+17. If the name does not resolve, check the PC DNS field, DNS service state,
+    spelling and exact record type/target.
+CHECK: both hostnames open the web page.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 5 : DNS - OPEN A WEBSITE BY NAME
+==============================================================================
+GOAL: browse to http://fast-ai and http://fast.
+  A record: fast-ai -> 35.0.0.1.  CNAME: fast -> fast-ai.
+
+STEPS
+  1. Connect PCs and the Server to the same switch (straight-through).
+  2. Server IP: 35.0.0.1 mask 255.0.0.0.  PC IP: 35.0.0.2 mask 255.0.0.0.
+  3. On the PC: Desktop -> IP Configuration -> DNS Server = 35.0.0.1.
+  4. Server -> Services -> DNS -> turn DNS ON.
+  5. Add an A record: Name fast-ai, Address 35.0.0.1 -> Add.
+  6. Add a CNAME record: Name fast, Server/Target fast-ai -> Add.
+  7. Server -> Services -> HTTP -> turn HTTP (and HTTPS) ON.
+  8. PC -> Desktop -> Web Browser. Type http://fast-ai -> Go.
+     Then type http://fast -> Go.
+  9. Simulation: Edit Filters -> tick DNS and HTTP. Repeat. You see:
+       DNS query  (UDP 53) -> DNS answer -> HTTP GET (TCP 80) -> 200 OK.
+
+EXPECTED: both names open the page.
+MEANING: A = a name's IPv4 address. CNAME = alias for another name.
+NS = authoritative server for a zone. SOA (Start of Authority) = zone info
+such as primary server and serial number. FQDN = full domain name.
+IF FAIL: check the PC's DNS server field, that DNS is On, and spelling.
+
+======================================================================
+TASK 6 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place two client PCs, two switches, one router and one web Server.
+2. Connect both PCs to the left switch using straight-through cables.
+3. Connect the left switch to router Fa0/0.
+4. Connect router Fa0/1 to the right switch.
+5. Connect the Server to the right switch.
+6. Set PC addresses to 192.168.1.2 and 192.168.1.3, mask 255.255.255.0,
+   gateway 192.168.1.1.
+7. Set Server address 192.168.2.2, mask 255.255.255.0,
+   gateway 192.168.2.1.
+8. On the router enter enable and configure terminal.
+9. Configure Fa0/0 with 192.168.1.1 255.255.255.0 and no shutdown.
+10. Configure Fa0/1 with 192.168.2.1 255.255.255.0 and no shutdown.
+11. Enter end and run show ip interface brief; both interfaces should be up/up.
+12. On the Server open Services -> HTTP.
+13. Turn HTTP ON and HTTPS ON.
+14. From a client PC open Desktop -> Web Browser.
+15. Visit http://192.168.2.2.
+16. Visit https://192.168.2.2.
+17. In Simulation, filter HTTP and HTTPS and compare destination ports:
+    TCP 80 for HTTP and TCP 443 for HTTPS.
+CHECK: both pages open; Simulation distinguishes the two protocols.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 6 : HTTP vs HTTPS ACROSS A ROUTER
+==============================================================================
+LAYOUT: PCs 192.168.1.2 and 192.168.1.3 -> switch -> router Fa0/0
+        Web server 192.168.2.2 -> router Fa0/1
+  Masks /24 (255.255.255.0). Gateways: 192.168.1.1 (left PCs) and
+  192.168.2.1 (server).
+
+STEPS
+  1. Build the layout above (straight-through cables).
+  2. Router CLI:
+       enable
+       configure terminal
+       interface fa0/0
+        ip address 192.168.1.1 255.255.255.0
+        no shutdown
+       exit
+       interface fa0/1
+        ip address 192.168.2.1 255.255.255.0
+        no shutdown
+       end
+  3. Server -> Services -> HTTP -> HTTP On and HTTPS On.
+  4. PC -> Desktop -> Web Browser. Try
+        http://192.168.2.2
+        https://192.168.2.2
+  5. Simulation: filter HTTP and HTTPS. Compare TCP destination ports.
+EXPECTED: HTTP uses TCP 80 (readable). HTTPS uses TCP 443 (TLS encrypts).
+
+======================================================================
+TASK 7 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place three client PCs (BBA, CS and EE), one Server and one Switch.
+2. Connect every PC and the Server to the switch using straight-through.
+3. Set Server IP to 10.0.0.2 with mask 255.0.0.0.
+4. Give the PCs unique addresses, for example 10.0.0.3, 10.0.0.4 and
+   10.0.0.5, all with mask 255.0.0.0.
+5. From one PC, ping 10.0.0.2 before configuring email.
+6. Open Server -> Services -> EMAIL.
+7. Turn SMTP ON and POP3 ON.
+8. Enter Domain Name fast.com and click Set.
+9. Add user cs with password 123; click the plus/add control.
+10. Add user ee with password 456; click the plus/add control.
+11. Add user bba with password 789; click the plus/add control.
+12. On BBA PC open Desktop -> Email (Mail Browser) -> Configure Mail.
+13. Enter a display name in Your Name.
+14. Enter bba@fast.com in Email Address.
+15. Enter 10.0.0.2 as Incoming Mail Server and Outgoing Mail Server.
+16. Enter username bba and password 789; click Save.
+17. Configure the CS PC similarly, using cs@fast.com, username cs and
+    password 123.
+18. Configure EE similarly if it is part of the required practical, using
+    ee@fast.com, username ee and password 456.
+19. On BBA, open Compose.
+20. Set recipient to cs@fast.com, enter a subject and message, then click Send.
+21. On CS, open the Email application and click Receive.
+22. Confirm the message appears in the inbox.
+23. In Simulation, filter SMTP and POP3. SMTP uses TCP 25; POP3 uses TCP 110.
+CHECK: BBA's message appears in CS's inbox.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 7 : EMAIL (SMTP + POP3)
+==============================================================================
+GOAL: BBA sends a message to CS.
+  Server 10.0.0.2. Domain fast.com.
+  Accounts: cs / 123 (cs@fast.com), ee / 456 (ee@fast.com),
+            bba / 789 (bba@fast.com).
+
+STEPS
+  1. Connect the PCs and the mail server to a switch.
+  2. Server IP 10.0.0.2. Give PCs distinct addresses on its LAN and test that
+     they reach it. [Suggestion: 10.0.0.3, 10.0.0.4, 10.0.0.5, mask
+     255.0.0.0.]
+  3. Server -> Services -> EMAIL. Turn SMTP ON and POP3 ON.
+  4. Set Domain Name: fast.com -> Set.
+  5. Add users: User cs, Password 123 -> +; ee / 456 -> +; bba / 789 -> +.
+  6. On each PC: Desktop -> Email (Mail Browser) -> Configure Mail:
+        Your Name:         (a display name)
+        Email Address:     full address, e.g. bba@fast.com
+        Incoming Mail Server: 10.0.0.2
+        Outgoing Mail Server: 10.0.0.2
+        User Name:         bba     Password: 789
+     Click Save.
+  7. On BBA: Compose -> To: cs@fast.com, subject, message -> Send.
+  8. On CS: open Email -> press Receive.
+  9. Simulation: filter SMTP and POP3. SMTP goes to TCP 25; POP3 to TCP 110.
+EXPECTED: message shows in CS inbox.
+HOW IT WORKS: Two conversations. BBA gives the mail to the server (SMTP).
+Later CS asks the server for its messages (POP3). Real clients commonly
+submit mail on 587 (or 465 with encryption). IMAP is another way to read and
+synchronise a mailbox.
+
+======================================================================
+TASK 8 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place PC A, PC B, one Server and one Switch.
+2. Connect all three end devices to the switch using straight-through cables.
+3. Set Server IP 10.0.0.2 / 255.0.0.0.
+4. Set PC A to 10.0.0.3 / 255.0.0.0.
+5. Set PC B to 10.0.0.4 / 255.0.0.0.
+6. Open Server -> Services -> FTP (some versions show the setting under Config).
+7. Turn FTP ON.
+8. Create user Fast with password 1234.
+9. Enable Read, Write and List permissions, then click the plus/add control.
+10. On PC A open Desktop -> Text Editor.
+11. Type a short test message.
+12. Use File -> Save As and save it as test.bin.
+13. On PC A open Desktop -> Command Prompt.
+14. Enter ftp 10.0.0.2 and press Enter.
+15. When prompted, enter username Fast and password 1234.
+16. At the ftp> prompt enter put test.bin.
+17. Wait for the transfer confirmation, then enter quit.
+18. On PC B open Desktop -> Command Prompt.
+19. Enter ftp 10.0.0.2 and log in with Fast / 1234.
+20. Enter dir and confirm test.bin is listed on the server.
+21. Enter get test.bin to download the file to PC B.
+22. Enter quit.
+23. Check the PC B file area for the downloaded file.
+24. In Simulation, filter FTP and inspect the login sequence:
+    220 greeting, 331 password requested, 230 logged in.
+CHECK: test.bin is uploaded from A and downloaded to B.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 8 : FTP FILE TRANSFER
+==============================================================================
+GOAL: send test.bin from PC A to the server, then download it on PC B.
+  Server 10.0.0.2. FTP user Fast, password 1234 (Read, Write, List).
+
+STEPS
+  1. Build: two PCs + server on a switch. IPs on the 10.0.0.x network
+     (server 10.0.0.2; PCs e.g. 10.0.0.3 and 10.0.0.4, mask 255.0.0.0).
+  2. Server -> Services -> FTP (in some versions "Config") -> turn FTP ON.
+  3. Add user: Username Fast, Password 1234. Tick Read, Write, List. Click +.
+  4. On sending PC A: Desktop -> Text Editor -> type some text -> File ->
+     Save as test.bin.
+  5. PC A -> Desktop -> Command Prompt:
+        ftp 10.0.0.2
+        (username)  Fast
+        (password)  1234
+        ftp> put test.bin
+        ftp> quit
+  6. PC B -> Command Prompt:
+        ftp 10.0.0.2
+        Fast / 1234
+        ftp> dir            (list the server files; check test.bin)
+        ftp> get test.bin   (download)
+        ftp> quit
+  7. Check: test.bin in the server listing, then on the second PC.
+  8. Simulation: filter FTP and inspect login. 220 = greeting, 331 = needs
+     password, 230 = logged in.
+
+THEORY: One TCP connection (port 21) carries commands; a second carries the
+file/list. Active mode: client sends PORT, server opens data connection (from
+TCP 20). Passive mode: client sends PASV, gets a port, and the client opens
+the data connection. FTP sends login in clear text. FTPS = FTP with TLS.
+SFTP = file transfer through SSH.
+
+======================================================================
+TASK 9 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place three PCs and one switch.
+2. Connect each PC FastEthernet0 to a switch port using straight-through.
+3. Configure PC addresses 192.168.1.2, 192.168.1.3 and 192.168.1.4.
+4. Set mask 255.255.255.0 on all three PCs.
+5. Open the switch CLI.
+6. If the prompt is Switch>, type enable then configure terminal.
+7. Enter interface vlan 1.
+8. Enter ip address 192.168.1.1 255.255.255.0.
+9. Enter no shutdown, then exit.
+10. Enter enable password cs.
+11. Enter line vty 0 15.
+12. Enter password cisco.
+13. Enter login.
+14. Enter transport input telnet.
+15. Enter end.
+16. On PC0 open Desktop -> Command Prompt.
+17. Enter telnet 192.168.1.1.
+18. When asked for the VTY password, enter cisco.
+19. At the switch prompt enter enable.
+20. Enter enable password cs when prompted.
+21. Confirm the prompt changes to Switch#.
+CHECK: you can manage the switch remotely from the PC.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 9 : TELNET TO A SWITCH
+==============================================================================
+LAYOUT: 3 PCs + 1 switch. PCs 192.168.1.2, .3, .4 mask 255.255.255.0.
+
+STEPS
+  1. Connect PCs to the switch (straight-through). Set PC IPs.
+  2. Switch -> CLI -> type (start in global config; if you are at Switch>,
+     type enable then configure terminal first):
+       interface vlan 1
+        ip address 192.168.1.1 255.255.255.0
+        no shutdown
+       exit
+       enable password cs
+       line vty 0 15
+        password cisco
+        login
+        transport input telnet
+       end
+  3. On a PC: Desktop -> Command Prompt:
+       telnet 192.168.1.1
+     Password: cisco
+     Then:  enable   -> password: cs  -> you see Switch#.
+EXPECTED: you can run switch commands from the PC.
+IF CONNECTION CLOSES: check the VTY login. If enable says no password is
+set: set the enable password.
+
+======================================================================
+TASK 10 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Complete the switch management IP configuration from Task 9 first, so
+   the switch can be reached at 192.168.1.1.
+2. Open switch CLI and enter enable, then configure terminal.
+3. Enter hostname lab01.
+4. Enter ip domain-name fast-cn.
+5. Enter username CS-FAST secret abc.
+6. Enter crypto key generate rsa.
+7. When asked for modulus/key size, enter 1024 and press Enter.
+8. Enter ip ssh version 2.
+9. Enter line vty 0 15.
+10. Enter login local so the switch uses the locally configured username.
+11. Enter transport input ssh.
+12. Enter end.
+13. On a PC in the same LAN, open Desktop -> Command Prompt.
+14. Enter ssh -l CS-FAST 192.168.1.1. The character after the hyphen is a
+    lowercase letter L, not the number 1.
+15. Enter password abc.
+16. Confirm the prompt is lab01>.
+17. If needed, enter enable and use the configured enable password to reach #.
+18. Verify on the switch with show ip ssh and show users.
+CHECK: SSH opens a remote CLI session. SSH uses TCP port 22 and encrypts
+the management session; Telnet does not encrypt it.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 10 : SSH TO THE SAME SWITCH
+==============================================================================
+STEPS
+  1. Switch CLI, global config:
+       hostname lab01
+       ip domain-name fast-cn
+       username CS-FAST secret abc
+       crypto key generate rsa
+     When it asks for key size (modulus), type 1024 and press Enter.
+       ip ssh version 2
+       line vty 0 15
+        login local
+        transport input ssh
+       end
+  2. PC -> Command Prompt:
+       ssh -l CS-FAST 192.168.1.1
+     (the letter after the dash is a lowercase L)
+     Password: abc
+  3. A prompt  lab01>  confirms the remote session.
+  4. On the switch (#):  show ip ssh   and   show users.
+THEORY: SSH encrypts, uses TCP 22; supports passwords and public/private key
+pairs. For management from another subnet, a Layer-2 switch also needs
+ip default-gateway <router IP>.
+
+======================================================================
+TASK 11 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place R0, R1, two switches and two PCs.
+2. Connect PC0 -> left switch -> R0 Fa0/0 with straight-through cables.
+3. Connect R1 Fa0/0 -> right switch -> PC1 with straight-through cables.
+4. Check whether both routers have Serial2/0 ports.
+5. If a router lacks serial ports, open its Physical tab.
+6. Turn the router power OFF.
+7. Drag a compatible serial module (for example WIC-2T) into an empty slot.
+8. Turn the router power ON.
+9. Select Connections -> Serial DCE.
+10. Click R0 Serial2/0 first, then R1 Serial2/0. Identify the clock/DCE end.
+11. Configure R0 Fa0/0 as 192.168.1.33 /27 and enable it.
+12. Configure R0 Serial2/0 as 192.168.1.65 /27, set clock rate 64000 only
+    if this is the DCE end, and enable it.
+13. Configure R1 Serial2/0 as 192.168.1.66 /27 and enable it.
+14. Configure R1 Fa0/0 as 192.168.1.97 /27 and enable it.
+15. Configure PC0 as 192.168.1.34 /27, gateway 192.168.1.33.
+16. Configure PC1 as 192.168.1.98 /27, gateway 192.168.1.97.
+17. On R0 and R1 run show ip interface brief; interfaces should be up/up.
+18. From PC0 ping 192.168.1.33, then 192.168.1.65.
+19. Add R0 route: ip route 192.168.1.96 255.255.255.224 192.168.1.66.
+20. Add R1 route: ip route 192.168.1.32 255.255.255.224 192.168.1.65.
+21. Run show ip route on both routers and look for S routes.
+22. From PC0 ping 192.168.1.98.
+23. If it fails, check both routes. A route is required in each direction.
+CHECK: PC0 can reach PC1 and the remote LAN route appears on both routers.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 11 : TWO ROUTERS WITH STATIC ROUTES
+==============================================================================
+ADDRESSES (all start 192.168.1., mask 255.255.255.224 everywhere)
+  PC0 .34 gateway .33      LAN left   .32/27
+  R0  Fa0/0 .33 ; Serial2/0 .65     Serial link .64/27
+  R1  Serial2/0 .66 ; Fa0/0 .97     LAN right  .96/27
+  PC1 .98 gateway .97
+  Each LAN has a switch between the PC and the router.
+
+STEPS
+  1. Place 2 routers, 2 switches, 2 PCs. Connect PC-switch-router with
+     straight-through cables.
+  2. If the routers lack serial ports: click the router -> Physical tab ->
+     power switch OFF -> drag a serial module (e.g., WIC-2T) into a slot ->
+     power ON.
+  3. Connections -> Serial DCE cable. Click R0 Serial2/0 then R1 Serial2/0.
+     (The end with the clock icon is the DCE end - the end you click first.)
+  4. R0 CLI:
+       enable
+       configure terminal
+       interface fa0/0
+        ip address 192.168.1.33 255.255.255.224
+        no shutdown
+       exit
+       interface serial 2/0
+        ip address 192.168.1.65 255.255.255.224
+        clock rate 64000          (only on the DCE end)
+        no shutdown
+       end
+  5. R1 CLI:
+       enable
+       configure terminal
+       interface fa0/0
+        ip address 192.168.1.97 255.255.255.224
+        no shutdown
+       exit
+       interface serial 2/0
+        ip address 192.168.1.66 255.255.255.224
+        no shutdown
+       end
+     [If the DCE end is on R1 instead, put clock rate 64000 on R1.]
+  6. PC0: 192.168.1.34 / 255.255.255.224 / gateway 192.168.1.33.
+     PC1: 192.168.1.98 / 255.255.255.224 / gateway 192.168.1.97.
+  7. From PC0 ping .33 and .65 (its own router). Both should work.
+  8. Add the routes:
+       R0:  ip route 192.168.1.96 255.255.255.224 192.168.1.66
+       R1:  ip route 192.168.1.32 255.255.255.224 192.168.1.65
+     (type in global config; or Config -> Routing -> Static.)
+  9. Check:  show ip route   (or Inspect -> Routing Table). S = static.
+  10. PC0: ping 192.168.1.98 -> reply.
+WHY BOTH ROUTES: R0 needs the way THERE, R1 needs the way BACK.
+"Request timed out" = reply did not arrive (check return route).
+"Destination host unreachable" = a device along the way says it cannot reach.
+
+======================================================================
+TASK 12 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. First build the four-router topology shown in the address plan: R0, R1,
+   R2 and Stub, plus the LAN switches and hosts.
+2. Place each host and switch near its gateway router to keep the diagram
+   readable.
+3. Connect each host to its LAN switch and each switch to the correct router
+   LAN interface using straight-through cables.
+4. Add router-to-router serial connections as shown in the address plan.
+5. Install serial modules first if a router has no serial interface:
+   Physical tab -> power OFF -> insert module -> power ON.
+6. Identify the DCE end of every serial link and configure clock rate 64000
+   on each DCE end only.
+7. Assign every router interface the exact address and mask from the plan.
+8. Use /26 mask 255.255.255.192, /27 mask 255.255.255.224,
+   /28 mask 255.255.255.240 and /30 mask 255.255.255.252.
+9. Enter no shutdown on every used router interface.
+10. Assign each host its listed address, subnet mask and local gateway.
+11. Run show ip interface brief on every router. Fix any interface not up/up.
+12. Test each directly connected neighbour link with ping before adding routes.
+13. Add the static routes from FILE 1 Part 9, Example 3. For every route,
+    the next-hop must be the neighbour router's address on a shared link.
+14. On Stub, enter ip route 0.0.0.0 0.0.0.0 192.168.1.221.
+15. Run show ip route on each router and verify expected connected/static routes.
+16. From the host on R0's left LAN, ping hosts on the other LANs one at a time.
+17. If one destination fails, inspect the route on every router along the path
+    and confirm the return path exists.
+18. Keep the R0 .128 LAN on /27 so its range ends at .159. Do not assign
+    the R1 PC the same address as its .65 gateway.
+CHECK: the R0-left host reaches all listed remote LAN hosts.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 12 : DEFAULT ROUTE AND THE FOUR-ROUTER EXAMPLE
+==============================================================================
+DEFAULT ROUTE (on a stub router, global config):
+    ip route 0.0.0.0 0.0.0.0 192.168.1.221
+  Meaning: send every unknown destination to 192.168.1.221.
+  show ip route shows it as S*.
+
+FOUR-ROUTER BUILD (all addresses start 192.168.1.)
+  Routers: R0, R1, R2, Stub. LAN subnets:
+    R0 left   .0/26    gw .1    host .2
+    R0 right  .128/27  gw .129  host .130
+    R1        .64/26   gw .65   host .66
+    R2 east   .160/27  gw .161  host .162
+    R2 south  .192/28  gw .193  host .194
+    Stub      .224/30  gw .225  host .226
+  Router links (/30):
+    R0-R1   .212/30  R0 .213 <-> R1 .214
+    R0-R2   .208/30  R0 .210 <-> R2 .209
+    R1-R2   .216/30  R1 .218 <-> R2 .217
+    R2-Stub .220/30  R2 .221 <-> Stub .222
+
+STEPS
+  1. Place routers and switches; connect each LAN's hosts to a switch and the
+     switch to its gateway port.
+  2. Set every interface IP with the right mask (see FILE 1 Part 17 table:
+     /26 = 255.255.255.192, /27 = 255.255.255.224, /28 = 255.255.255.240,
+     /30 = 255.255.255.252). Use "no shutdown" on all.
+  3. Add serial links (clock rate 64000 on each DCE end).
+  4. Add static routes using the lines in FILE 1, Part 9, Example 3 (including
+     the warning about the .224 routes - the next hop must be the neighbour
+     router's address on a shared link).
+  5. Stub: ip route 0.0.0.0 0.0.0.0 192.168.1.221.
+  6. Ping from the host on R0's left LAN to hosts on every other LAN.
+Remember: use /27 on R0's .128 LAN so it ends at .159; give the PC on R1's
+LAN a different address from the .65 gateway.
+
+======================================================================
+TASK 13 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Build the required router topology and connect all LAN and inter-router links.
+2. Assign every interface its correct IP address and subnet mask.
+3. Enter no shutdown on every used interface.
+4. If serial links are used, configure clock rate 64000 on the DCE end.
+5. Before enabling RIP, ping between directly connected router interfaces.
+6. On the first router, enter enable -> configure terminal -> router rip.
+7. Select the required version: version 1 or version 2.
+8. Add a network command for every directly connected network that should
+   participate in RIP. Use the exact network statements for the task.
+9. Repeat the RIP configuration on every router in the routing domain.
+10. For RIPv2, enter no auto-summary when the lab requires it.
+11. Optional: configure passive-interface on a host-facing interface if you
+    do not want RIP updates sent toward end hosts. Keep router links active.
+12. Wait about 30 seconds for RIP updates.
+13. Run show ip protocols to inspect RIP settings.
+14. Run show ip route and look for routes marked R.
+15. Ping across the network.
+16. If routes are missing, check network statements, interface IP/masks,
+    interface status and whether RIP is enabled on all required routers.
+CHECK: remote networks appear with R in the routing table.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 13 : RIP
+==============================================================================
+PREPARE: build the routers and set every interface IP; make connected links
+ping.
+
+RIPv1 (example, on a router, global config):
+    router rip
+     version 1
+     network 192.168.10.0
+     passive-interface serial 0/0
+RIPv2 (example):
+    router rip
+     version 2
+     no auto-summary
+     network 192.168.40.0
+     network 192.168.50.0
+
+STEPS
+  1. On EACH router type "router rip" and choose a version.
+  2. Add a "network" line for EACH directly connected network that should
+     run RIP.
+  3. (Optional) use passive-interface on a port that goes only to hosts so
+     it does not send updates there. Leave the router-to-router link active.
+  4. Wait about 30 seconds (RIP updates every 30 s).
+  5. Check:  show ip protocols  and  show ip route  -> "R" = learned by RIP.
+  6. Ping across the network.
+RIP FACTS: metric = hop count; max 15; 16 = unreachable; UDP 520; AD 120;
+v1 broadcasts, no masks; v2 multicasts to 224.0.0.9 with masks (VLSM/CIDR).
+
+======================================================================
+TASK 14 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place R1, R2 and R3 in a line/triangle as required, plus the PC, Server
+   and switches.
+2. Connect the PC LAN to R1, router links R1-R2, R1-R3 and R2-R3, and the
+   Server LAN to R3.
+3. Use the address plan: 10/8 PC LAN, 20/8 R1-R2, 30/8 R1-R3,
+   40/8 R2-R3 and 50/8 Server LAN.
+4. Assign each end of every link its planned address. Use mask 255.0.0.0.
+5. Set the gateway of the PC to R1's 10.0.0.1 address.
+6. Set the gateway of the Server to R3's 50.0.0.1 address.
+7. Enable every used router interface with no shutdown. Configure serial
+   clock rate 64000 on DCE ends if the links are serial.
+8. Test direct neighbours on each link with ping.
+9. On R1 enter router ospf 1.
+10. Add network 10.0.0.0 0.255.255.255 area 0.
+11. Add network 20.0.0.0 0.255.255.255 area 0.
+12. Add network 30.0.0.0 0.255.255.255 area 0.
+13. On R2 enter router ospf 2 and add the 20.0.0.0 and 40.0.0.0 network
+    statements with wildcard 0.255.255.255 area 0.
+14. On R3 enter router ospf 3 and add the 30.0.0.0, 40.0.0.0 and
+    50.0.0.0 network statements with wildcard 0.255.255.255 area 0.
+15. Run show ip ospf neighbor on each router.
+16. Run show ip route ospf and look for O routes.
+17. Ping from the PC to the Server.
+18. If a neighbour is missing, compare interface status, IP/mask, area and
+    Hello/Dead timer settings on both ends of that link.
+CHECK: OSPF neighbours form and the PC reaches the Server.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 14 : OSPF (R1 - R2 - R3, AREA 0)
+==============================================================================
+LAYOUT: PC -- R1 -- R2 -- R3 -- Server
+  10/8 PC LAN | 20/8 R1-R2 | 30/8 R1-R3 | 40/8 R2-R3 | 50/8 Server LAN
+  Use /8 (255.0.0.0) on every link. First router named on each link = .1,
+  second = .2. On both end LANs the router is .1 and the host .2.
+
+STEPS
+  1. Build, set all interface IPs, "no shutdown", serial clocks if serial.
+  2. Check neighbours on the same link can ping.
+  3. R1:
+       router ospf 1
+        network 10.0.0.0 0.255.255.255 area 0
+        network 20.0.0.0 0.255.255.255 area 0
+        network 30.0.0.0 0.255.255.255 area 0
+     R2:
+       router ospf 2
+        network 20.0.0.0 0.255.255.255 area 0
+        network 40.0.0.0 0.255.255.255 area 0
+     R3:
+       router ospf 3
+        network 30.0.0.0 0.255.255.255 area 0
+        network 40.0.0.0 0.255.255.255 area 0
+        network 50.0.0.0 0.255.255.255 area 0
+  4. Check:  show ip ospf neighbor   show ip route ospf  (O routes)
+  5. Ping PC -> Server.
+IF NEIGHBOUR MISSING: compare masks, area, Hello/Dead timers; check ports.
+OSPF FACTS: link-state; Hello finds neighbours; LSA describes links; the
+link-state database is the map; Dijkstra builds the shortest-path tree;
+router ID may come from a loopback; area 0 = backbone; AD 110.
+
+======================================================================
+TASK 15 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place R0, R1 and R2, plus a left LAN PC and right LAN PC with their switches.
+2. Connect R0 to R1 and R1 to R2 using the specified router links.
+3. Set left LAN gateway R0 to 10.0.0.1 and PC to 10.0.0.2, mask /8.
+4. Set right LAN gateway R2 to 40.0.0.1 and PC to 40.0.0.2, mask /8.
+5. Configure R0-R1 link: 172.16.0.1 on R0 and 172.16.0.2 on R1,
+   mask 255.255.0.0.
+6. Configure R1-R2 link: 172.14.0.1 on R1 and 172.14.0.2 on R2,
+   mask 255.255.0.0.
+7. Enable all interfaces. Set serial clock rate 64000 on DCE ends if serial.
+8. On R0 enter router bgp 1.
+9. Enter neighbor 172.16.0.2 remote-as 71.
+10. Enter network 10.0.0.0 mask 255.0.0.0.
+11. On R2 enter router bgp 79.
+12. Enter neighbor 172.14.0.1 remote-as 71.
+13. Enter network 40.0.0.0 mask 255.0.0.0.
+14. On R1 enter router bgp 71.
+15. Enter neighbor 172.16.0.1 remote-as 1.
+16. Enter neighbor 172.14.0.2 remote-as 79.
+17. Run show ip bgp summary and inspect State/PfxRcd.
+18. A received-prefix count indicates an established session; Idle/Active
+    means check reachability, neighbour IP and remote AS.
+19. Run show ip bgp and show ip route. Look for BGP-learned routes.
+20. Ping from the left PC to 40.0.0.2.
+21. If a network is not advertised, confirm the exact network/mask exists
+    in the local routing table and its connected interface is up.
+CHECK: BGP sessions establish and the remote LAN routes are learned.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 15 : BGP (AS 1 - AS 71 - AS 79)
+==============================================================================
+LAYOUT: R0 (AS 1) -- R1 (AS 71) -- R2 (AS 79)
+  Left LAN 10.0.0.0/8: PC 10.0.0.2 gw 10.0.0.1
+  Right LAN 40.0.0.0/8: PC 40.0.0.2 gw 40.0.0.1
+  R0-R1 link 172.16.0.0/16: R0 .1, R1 .2
+  R1-R2 link 172.14.0.0/16: R1 .1, R2 .2
+
+STEPS
+  1. Set all IPs/masks; "no shutdown"; serial clock rates on DCE ends.
+  2. R0:  router bgp 1
+           neighbor 172.16.0.2 remote-as 71
+           network 10.0.0.0 mask 255.0.0.0
+  3. R2:  router bgp 79
+           neighbor 172.14.0.1 remote-as 71
+           network 40.0.0.0 mask 255.0.0.0
+  4. R1:  router bgp 71
+           neighbor 172.16.0.1 remote-as 1
+           neighbor 172.14.0.2 remote-as 79
+  5. Check the session:  show ip bgp summary  (a number in State/PfxRcd =
+     session up; Idle/Active = check neighbour address, AS number,
+     connectivity).
+  6. Check the route:  show ip bgp  and  show ip route (B = BGP).
+  7. Ping the other PC after both LAN routes appear.
+NOTE: a "network" line is advertised ONLY if that exact network and mask are
+in the local routing table (so the connected LAN port must be up first).
+BGP FACTS: path vector; TCP 179; AS_PATH, NEXT_HOP, LOCAL_PREF; eBGP between
+ASes, iBGP inside one AS; AD 20 / 200.
+
+======================================================================
+TASK 16 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Build R0 and R1 with the serial link 192.168.1.0/24 (R0 .1, R1 .2).
+2. Build Sales 40.0.0.0/8 and Finance 10.0.0.0/8 behind R0, and Marketing
+   30.0.0.0/8 behind R1, using the addresses in the task plan.
+3. Configure every PC with its own LAN gateway (.1) and mask 255.0.0.0.
+4. Configure router interfaces, bring them up and set the DCE clock rate.
+5. Add the static routes on R0 and R1 exactly as listed.
+6. Before applying any ACL, ping between the relevant hosts in both directions.
+7. On R0 enter ip access-list extended PING-ONEWAY.
+8. Add deny icmp host 40.0.0.2 host 10.0.0.2 echo.
+9. Add deny icmp host 40.0.0.2 host 30.0.0.2 echo.
+10. Add permit ip any any. This allows all other IP traffic.
+11. Exit ACL configuration.
+12. Enter interface fa0/0 and apply ip access-group PING-ONEWAY in.
+13. Test Sales -> Marketing and Marketing -> Sales as specified.
+14. For the second exercise, create extended ACL MRK-BLOCK on R0.
+15. Add deny icmp 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255 echo.
+16. Add permit ip any any.
+17. Apply MRK-BLOCK inbound on interface fa1/0.
+18. Test Finance -> Marketing (should fail) and Marketing -> Finance (should
+    work under the stated rule).
+19. Run show access-lists and show ip interface to verify the ACL and direction.
+20. If all traffic is blocked, check that permit ip any any is present and
+    that ACL line order is correct.
+CHECK: only the specified ICMP echo requests are blocked.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 16 : ACL - BLOCK A PING IN ONE DIRECTION
+==============================================================================
+LAYOUT: R0 -- serial 192.168.1.0/24 (R0 .1, R1 .2) -- R1
+  [Worked out from the guide's routes and rules:]
+  Sales     40.0.0.2 on R0 Fa0/0
+  Finance   10.0.0.2 on R0 Fa1/0
+  Marketing 30.0.0.2 behind R1
+  Every PC's LAN uses /8 and gateway .1 on its own LAN.
+
+STEPS
+  1. Build, set IPs, bring ports up, add serial clock rate.
+  2. Static routes:
+       R0:  ip route 30.0.0.0 255.0.0.0 192.168.1.2
+       R1:  ip route 10.0.0.0 255.0.0.0 192.168.1.1
+            ip route 40.0.0.0 255.0.0.0 192.168.1.1
+  3. TEST both directions with ping BEFORE adding the ACL.
+  4. R0:
+       ip access-list extended PING-ONEWAY
+        deny icmp host 40.0.0.2 host 10.0.0.2 echo
+        deny icmp host 40.0.0.2 host 30.0.0.2 echo
+        permit ip any any
+       exit
+       interface fa0/0
+        ip access-group PING-ONEWAY in
+       exit
+  5. Test: Sales -> Marketing fails (echo request dropped). Marketing ->
+     Sales works (reply is allowed by "permit ip any any").
+  6. SECOND EXERCISE: block Finance-to-Marketing ping requests (R0):
+       ip access-list extended MRK-BLOCK
+        deny icmp 10.0.0.0 0.255.255.255 30.0.0.0 0.255.255.255 echo
+        permit ip any any
+       exit
+       interface fa1/0
+        ip access-group MRK-BLOCK in
+  7. Check: ping 30.0.0.2 from Finance (fails); ping 10.0.0.2 from Marketing
+     (works).
+  8. Verify:  show access-lists   and   show ip interface.
+WHY: Extended ACLs go near the SOURCE. Order matters. Implicit deny at the
+end. To block every ICMP type leave off "echo".
+
+======================================================================
+TASK 17 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place four PCs, one switch and one router.
+2. Connect PC0 to switch Fa0/1, PC1 to Fa0/2, PC2 to Fa0/3 and PC3 to Fa0/4.
+3. Connect switch Fa0/5 to router Fa0/0. Use straight-through cables.
+4. Configure PC0 as 192.168.1.10/24, gateway 192.168.1.1.
+5. Configure PC1 as 192.168.1.20/24, gateway 192.168.1.1.
+6. Configure PC2 as 192.168.2.10/24, gateway 192.168.2.1.
+7. Configure PC3 as 192.168.2.20/24, gateway 192.168.2.1.
+8. Before VLAN setup, test PC0 -> PC1 (same group) and PC0 -> PC2
+   (different group). Record the expected result.
+9. Open switch CLI and enter enable -> configure terminal.
+10. Enter vlan 10, then name SALES, then exit.
+11. Enter vlan 20, then name IT, then exit.
+12. Enter interface range fa0/1 - 2.
+13. Enter switchport mode access and switchport access vlan 10; then exit.
+14. Enter interface range fa0/3 - 4.
+15. Enter switchport mode access and switchport access vlan 20; then exit.
+16. Enter interface fa0/5 and switchport mode trunk; then end.
+17. Open router CLI and enter enable -> configure terminal.
+18. Enter interface fa0/0 and no shutdown; then exit.
+19. Create interface fa0/0.10.
+20. Enter encapsulation dot1Q 10 and IP 192.168.1.1 255.255.255.0.
+21. Exit and create interface fa0/0.20.
+22. Enter encapsulation dot1Q 20 and IP 192.168.2.1 255.255.255.0.
+23. Enter end.
+24. Retest PC0 -> PC1 and PC0 -> PC2.
+25. Verify switch with show vlan brief and show interfaces trunk.
+26. Verify router with show ip interface brief.
+CHECK: same-VLAN traffic works and inter-VLAN traffic works through the router.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 17 : VLANs AND ROUTER-ON-A-STICK
+==============================================================================
+LAYOUT: PC0 .1.10, PC1 .1.20 (VLAN 10) on Fa0/1-2; PC2 .2.10, PC3 .2.20
+(VLAN 20) on Fa0/3-4; Switch Fa0/5 -> Router Fa0/0 (trunk).
+Masks 255.255.255.0. Gateways: 192.168.1.1 (VLAN 10), 192.168.2.1 (VLAN 20).
+
+STEPS
+  1. Build with straight-through cables. Set PC IPs, masks and gateways.
+  2. TEST FIRST: PC0 pings PC1 (works). PC0 pings PC2 (fails).
+  3. Switch CLI (global config):
+       vlan 10
+        name SALES
+       exit
+       vlan 20
+        name IT
+       exit
+       interface range fa0/1 - 2
+        switchport mode access
+        switchport access vlan 10
+       exit
+       interface range fa0/3 - 4
+        switchport mode access
+        switchport access vlan 20
+       exit
+       interface fa0/5
+        switchport mode trunk
+       end
+  4. Router CLI (global config):
+       interface fa0/0
+        no shutdown
+       exit
+       interface fa0/0.10
+        encapsulation dot1Q 10
+        ip address 192.168.1.1 255.255.255.0
+       exit
+       interface fa0/0.20
+        encapsulation dot1Q 20
+        ip address 192.168.2.1 255.255.255.0
+       end
+  5. TEST AGAIN: PC0 -> PC1 works; PC0 -> PC2 now works.
+  6. Check: switch  show vlan brief  and  show interfaces trunk ;
+     router  show ip interface brief.
+IF ONLY CROSS-VLAN PING FAILS: gateways, encapsulation IDs, trunk.
+THEORY: Access port = one VLAN, untagged. Trunk = many VLANs, tagged
+(802.1Q). Native VLAN (default VLAN 1) travels untagged; match it at both
+ends. A broadcast stays inside its VLAN. Traffic between VLANs needs a router
+or Layer-3 switch with a gateway per VLAN.
+
+======================================================================
+TASK 18 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place a WRT300N wireless router and the required PCs.
+2. For each PC, open Physical.
+3. Turn the PC power switch OFF before changing its network module.
+4. Remove the wired PT-HOST-NM-1CFE module.
+5. Insert the WMP300N wireless module in the available slot.
+6. Turn the PC power switch ON.
+7. Open the WRT300N and select GUI. Alternatively, use a wired PC browser
+   to visit 192.168.0.1.
+8. Log in using the starting credentials admin / admin if unchanged.
+9. Open Wireless -> Basic Wireless Settings.
+10. Change SSID from Default to FastNetwork.
+11. Click Save Settings.
+12. Open Wireless -> Wireless Security.
+13. Select WEP as required by this simulator exercise.
+14. Enter or generate Key 1: 0123456789.
+15. Click Save Settings.
+16. On each PC open Desktop -> PC Wireless -> Connect.
+17. Select FastNetwork and click Connect.
+18. Enter the same WEP key when prompted.
+19. If the Connect tab is unavailable, use Config -> Wireless0 and enter
+    the same SSID and key.
+20. Open Desktop -> IP Configuration and select DHCP.
+21. Confirm the PC receives an address from the router's pool.
+22. From each PC ping 192.168.0.1.
+23. If the SSID is missing, check that WMP300N is installed and powered.
+24. If the SSID appears but connection fails, check the key exactly.
+NOTE: WEP is included for the simulator task; modern networks should use
+WPA2/WPA3 rather than WEP.
+CHECK: each PC joins FastNetwork, receives an address and reaches the router.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 18 : WIRELESS LAN (WRT300N)
+==============================================================================
+STEPS
+  1. Place a WRT300N wireless router and PCs. (Optionally connect a wired
+     LAN to the router with Ethernet.)
+  2. On EACH PC: click PC -> Physical tab -> power switch OFF -> drag out the
+     wired network module (PT-HOST-NM-1CFE) -> drag in the WMP300N wireless
+     module -> power switch ON.
+  3. Open the router: GUI tab (or from a connected PC browse to 192.168.0.1).
+     Starting login admin / admin. At the start: SSID = Default, security
+     off, DHCP pool 192.168.0.100 - 192.168.0.150.
+  4. Wireless -> Basic Wireless Settings: change SSID to FastNetwork -> Save
+     Settings.
+  5. Wireless -> Wireless Security: choose WEP; enter/generate Key 1 (the
+     manual's example: 0123456789) -> Save Settings.
+  6. On each PC: Desktop -> PC Wireless -> Connect tab -> select
+     FastNetwork -> Connect -> enter the same WEP key.
+     (Alternative: Config -> Wireless0 -> enter SSID and key.)
+  7. PC -> Desktop -> IP Configuration -> DHCP.
+  8. Ping the router at 192.168.0.1 from each PC.
+EXPECTED: each PC joins FastNetwork and gets an address from the pool.
+IF PC CANNOT SEE THE SSID: check the module and the Wi-Fi settings.
+IF IT SEES BUT CANNOT JOIN: check the key.
+NOTE: WEP is a legacy scheme used in the simulator. Modern Wi-Fi uses WPA2 or
+WPA3.
+
+======================================================================
+TASK 19 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place an inside PC, inside switch, router and an outside network/host.
+2. Connect the inside PC to the switch and switch to router Fa0/0.
+3. Connect the router's outside serial interface to the outside network.
+4. Configure the inside LAN as 192.168.0.0/24 and assign the PC its gateway.
+5. Configure the router's inside and outside interface IP addresses.
+6. Bring both interfaces up and make sure routing to the outside destination
+   exists before testing NAT.
+7. Enter router CLI -> enable -> configure terminal.
+8. Enter interface fa0/0 and ip nat inside; exit.
+9. Enter interface serial 0/0/0 and ip nat outside; exit.
+10. Choose only the NAT method required by the question:
+    a. Static NAT: map one inside private address to one public address.
+    b. Dynamic NAT: create a public pool and an ACL selecting inside hosts.
+    c. PAT: translate selected inside hosts using the outside interface
+       address and overload so multiple sessions share that address.
+11. For Static NAT, enter:
+    ip nat inside source static 192.168.0.10 209.165.200.10
+12. For Dynamic NAT, enter:
+    ip nat pool NAT-POOL 209.165.200.226 209.165.200.240 netmask 255.255.255.224
+    access-list 1 permit 192.168.0.0 0.0.0.255
+    ip nat inside source list 1 pool NAT-POOL
+13. For PAT, enter:
+    access-list 1 permit 192.168.0.0 0.0.0.255
+    ip nat inside source list 1 interface serial 0/0/0 overload
+14. Generate traffic from the inside PC to an outside destination.
+15. Run show ip nat translations.
+16. If no translation appears, check inside/outside labels, ACL match, route,
+    interface status and whether traffic has actually crossed the router.
+CHECK: the translation table shows the expected private-to-translated mapping.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 19 : NAT - STATIC, DYNAMIC, PAT
+==============================================================================
+Do the matching task in FILE 1 Part 15. Steps:
+  1. Build inside LAN (192.168.0.0/24) -> router -> outside link/internet.
+  2. Mark sides:
+       interface fa0/0       ip nat inside
+       interface serial 0/0/0  ip nat outside
+  3. Make sure the router can reach the destination (routes).
+  4. Pick ONE configuration:
+     STATIC:
+       ip nat inside source static 192.168.0.10 209.165.200.10
+     DYNAMIC:
+       ip nat pool NAT-POOL 209.165.200.226 209.165.200.240 netmask 255.255.255.224
+       access-list 1 permit 192.168.0.0 0.0.0.255
+       ip nat inside source list 1 pool NAT-POOL
+     PAT:
+       access-list 1 permit 192.168.0.0 0.0.0.255
+       ip nat inside source list 1 interface serial 0/0/0 overload
+  5. Send traffic from inside PCs. Check:  show ip nat translations.
+TABLE WORDS: inside local = PC's private address; inside global = translated
+address; outside global = remote host's real address; outside local = how
+that host appears inside (usually the same).
+
+======================================================================
+TASK 20 — DETAILED PROCEDURE
+======================================================================
+DETAILED WALKTHROUGH
+1. Place two Karachi PCs, Karachi router R1, Lahore router R2 and a web Server.
+2. Connect both Karachi PCs to a switch, then connect the switch to R1 Fa0/0.
+3. Connect R1 Serial2/0 to R2 Serial2/0 using Serial DCE.
+4. Connect R2 Fa0/0 to the Lahore Server, directly or through a switch as
+   shown in the topology.
+5. Set Karachi PC addresses to 192.168.1.2 and 192.168.1.3, mask /24,
+   gateway 192.168.1.1.
+6. Set R1 Fa0/0 to 192.168.1.1/24 and R1 Serial2/0 to 192.168.2.1/24.
+7. Set R2 Serial2/0 to 192.168.2.2/24 and R2 Fa0/0 to 192.168.3.1/24.
+8. Set Server to 192.168.3.2/24 with gateway 192.168.3.1.
+9. Bring up all interfaces. Set clock rate 64000 on the serial DCE end.
+10. On BOTH routers mark Fa0/0 as ip nat inside and Serial2/0 as ip nat outside.
+11. On Karachi R1 enter:
+    access-list 1 permit host 192.168.1.2
+    access-list 1 permit host 192.168.1.3
+    ip nat pool ccna 50.0.0.1 50.0.0.1 netmask 255.0.0.0
+    ip nat inside source list 1 pool ccna overload
+    ip route 200.0.0.0 255.255.255.0 192.168.2.2
+12. On Lahore R2 enter:
+    ip nat inside source static 192.168.3.2 200.0.0.10
+    ip route 50.0.0.0 255.0.0.0 192.168.2.1
+13. On the Server open Services -> HTTP and turn HTTP ON.
+14. From a selected Karachi PC ping 200.0.0.10.
+15. If ping works, optionally open Desktop -> Web Browser and visit
+    http://200.0.0.10.
+16. On both routers run show ip nat translations and show ip nat statistics.
+17. Confirm only source hosts .2 and .3 match ACL 1.
+CHECK: across the WAN, the Karachi source is translated to 50.0.0.1 and
+the Lahore server is reachable through its mapped address 200.0.0.10.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 20 : NAT PRACTICAL - KARACHI TO LAHORE
+==============================================================================
+LAYOUT: Karachi PCs 192.168.1.2 and .3 (gateway 192.168.1.1) -> Karachi R1
+Fa0/0 (192.168.1.1) ; R1 Serial2/0 192.168.2.1 ; Lahore R2 Serial2/0
+192.168.2.2 ; R2 Fa0/0 192.168.3.1 ; Web server 192.168.3.2 (gateway
+192.168.3.1). Masks /24.
+
+STEPS
+  1. Build, serial cable DCE with  clock rate 64000  (and optionally
+     bandwidth 64). Bring all ports up.
+  2. On BOTH routers: Fa0/0 -> ip nat inside ; Serial2/0 -> ip nat outside.
+  3. Karachi R1:
+       access-list 1 permit host 192.168.1.2
+       access-list 1 permit host 192.168.1.3
+       ip nat pool ccna 50.0.0.1 50.0.0.1 netmask 255.0.0.0
+       ip nat inside source list 1 pool ccna overload
+       ip route 200.0.0.0 255.255.255.0 192.168.2.2
+  4. Lahore R2:
+       ip nat inside source static 192.168.3.2 200.0.0.10
+       ip route 50.0.0.0 255.0.0.0 192.168.2.1
+  5. Server -> Services -> HTTP -> ON.
+  6. From a selected Karachi PC: ping 200.0.0.10 or browse http://200.0.0.10.
+  7. Routers:  show ip nat translations   and   show ip nat statistics.
+EXPECTED: Across the WAN the source appears as 50.0.0.1 and the destination
+as 200.0.0.10. Only .2 and .3 qualify under ACL 1.
+
+======================================================================
+TASK 21 — DETAILED PROCEDURE
+======================================================================
+STUDY / EXPLANATION STEPS
+1. Remember that ns-3 is a discrete-event network simulator.
+2. Explain that the simulator advances from one scheduled event to the next,
+   rather than continuously updating every instant.
+3. For Example 1, identify the two nodes and the 10.1.1.0/24 network.
+4. State the point-to-point link parameters: 5 Mb/s and 2 ms delay.
+5. Explain that the UDP echo server listens on port 9 and starts at 1 second.
+6. Explain that the client sends one 1,024-byte packet starting at 2 seconds.
+7. State that the simulation stops at 10 seconds.
+8. For Example 2, describe n0-to-n1 as a point-to-point link.
+9. Describe n1, n2, n3 and n4 as nodes on the CSMA LAN.
+10. State the CSMA settings: 100 Mb/s, 6,560 ns and network 10.1.2.0/24.
+11. Explain that client n0 communicates with server n4 across the topology.
+12. For TCP graphs, review the separate Tahoe and Reno material in File 4.
+CHECK: be able to explain the topology, link settings, application, packet
+size, start/stop times and purpose of the simulation.
+
+ORIGINAL TASK REFERENCE (all supplied values and commands retained)
+==============================================================================
+TASK 21 : ns-3 (LAB 8, THEORY ONLY)
+==============================================================================
+No Packet Tracer steps. Be ready to explain:
+  - ns-3 = discrete-event simulator (advances to the next scheduled event).
+  - Example 1: two nodes, 10.1.1.0/24, 5 Mb/s, 2 ms; UDP echo of one
+    1,024-byte packet to port 9; server starts at 1 s, client at 2 s, stop
+    at 10 s.
+  - Example 2: n0 - n1 point-to-point; n1, n2, n3, n4 on a CSMA LAN
+    (100 Mb/s, 6,560 ns, 10.1.2.0/24); client n0 reaches server n4.
+  - TCP graphs: see FILE 4 (Tahoe and Reno).
+
+
+==============================================================================
+TROUBLESHOOTING MASTER LIST
+==============================================================================
+ 1. No ping, switch light amber?  Wait ~30 s (STP). Try again; ARP takes time.
+ 2. Wrong cable?  Like devices = crossover; unlike = straight-through.
+ 3. PC cannot leave its LAN?  Check default gateway on the PC.
+ 4. Router port down?  Type  no shutdown. Check cable. show ip interface brief.
+ 5. Serial down?  Add clock rate 64000 on the DCE end; bring up both ends.
+ 6. Pings work to your router but not beyond?  Missing route one way or the
+    other. Check the return route.
+ 7. Request timed out vs Destination host unreachable.  Timed out = no
+    reply; unreachable = a device says it cannot reach.
+ 8. RIP / OSPF / BGP not learning?  Check "network" lines, masks, area,
+    neighbour IP and AS number; wait for timers.
+ 9. ACL blocks everything?  You forgot "permit ip any any" (implicit deny).
+10. VLAN cross-ping fails?  Router subinterfaces, dot1Q IDs, trunk, gateways.
+11. DHCP no lease?  DHCP On, pool has free addresses, cable OK.
+12. DNS fails?  PC has DNS server set, DNS On, A/CNAME correct.
+13. Email fails?  SMTP/POP3 On, domain fast.com, user created, server IP in
+    both fields.
+14. FTP fails?  FTP On, user Fast/1234 with Read, Write, List.
+15. Telnet closes?  VTY "login" missing. Enable says no password?  Set one.
+16. Wi-Fi?  Module WMP300N installed; same SSID and key.
+17. Always save .pkt files (File -> Save As).
+
+
+==============================================================================
+LAST-MINUTE EXAM ROUTINE
+==============================================================================
+  1. Place devices -> pick correct cables -> check port colours.
+  2. Set IP/mask/gateway on every PC.
+  3. Configure router interfaces (ip address + no shutdown). Serial DCE: clock
+     rate.
+  4. Add routing (static / default / RIP / OSPF / BGP).
+  5. Test: ping own gateway -> ping far PC -> use "show ip route".
+  6. Apply extra services: DHCP, DNS, HTTP, mail, FTP, ACL, VLAN, NAT.
+  7. In Simulation, filter the right protocol and show the packet path.
+  8. Save the .pkt file and take screenshots as proof.
+
+==================================== END =====================================
+
+======================================================================
+PART C — TROUBLESHOOTING AND EXAM CHECKLIST
+======================================================================
+==============================================================================
+TROUBLESHOOTING MASTER LIST
+==============================================================================
+ 1. No ping, switch light amber?  Wait ~30 s (STP). Try again; ARP takes time.
+ 2. Wrong cable?  Like devices = crossover; unlike = straight-through.
+ 3. PC cannot leave its LAN?  Check default gateway on the PC.
+ 4. Router port down?  Type  no shutdown. Check cable. show ip interface brief.
+ 5. Serial down?  Add clock rate 64000 on the DCE end; bring up both ends.
+ 6. Pings work to your router but not beyond?  Missing route one way or the
+    other. Check the return route.
+ 7. Request timed out vs Destination host unreachable.  Timed out = no
+    reply; unreachable = a device says it cannot reach.
+ 8. RIP / OSPF / BGP not learning?  Check "network" lines, masks, area,
+    neighbour IP and AS number; wait for timers.
+ 9. ACL blocks everything?  You forgot "permit ip any any" (implicit deny).
+10. VLAN cross-ping fails?  Router subinterfaces, dot1Q IDs, trunk, gateways.
+11. DHCP no lease?  DHCP On, pool has free addresses, cable OK.
+12. DNS fails?  PC has DNS server set, DNS On, A/CNAME correct.
+13. Email fails?  SMTP/POP3 On, domain fast.com, user created, server IP in
+    both fields.
+14. FTP fails?  FTP On, user Fast/1234 with Read, Write, List.
+15. Telnet closes?  VTY "login" missing. Enable says no password?  Set one.
+16. Wi-Fi?  Module WMP300N installed; same SSID and key.
+17. Always save .pkt files (File -> Save As).
+
+
+==============================================================================
+LAST-MINUTE EXAM ROUTINE
+==============================================================================
+  1. Place devices -> pick correct cables -> check port colours.
+  2. Set IP/mask/gateway on every PC.
+  3. Configure router interfaces (ip address + no shutdown). Serial DCE: clock
+     rate.
+  4. Add routing (static / default / RIP / OSPF / BGP).
+  5. Test: ping own gateway -> ping far PC -> use "show ip route".
+  6. Apply extra services: DHCP, DNS, HTTP, mail, FTP, ACL, VLAN, NAT.
+  7. In Simulation, filter the right protocol and show the packet path.
+  8. Save the .pkt file and take screenshots as proof.
+
+==================================== END =====================================
+
+======================================================================
+PART D — FINAL CHECKLIST BEFORE SUBMITTING
+======================================================================
+
+1. All required devices are present and named clearly.
+2. Every cable is connected to the correct port.
+3. All router interfaces that should be active are up/up.
+4. Serial DCE clock rate is configured on the correct end.
+5. Every PC has the correct IP address and subnet mask.
+6. Every PC that needs a router has the correct default gateway.
+7. DNS fields and server records are correct where DNS is used.
+8. Required services are ON (DHCP, DNS, HTTP/HTTPS, SMTP/POP3, FTP).
+9. Routing is configured on every router that needs remote networks.
+10. Static routes include the return path.
+11. ACLs are applied to the correct interface and direction.
+12. VLAN access ports, trunk port and router subinterfaces match.
+13. Test pings are successful or the expected ACL-blocked tests fail.
+14. Simulation filters show the protocol required by the question.
+15. Save the final Packet Tracer file using File -> Save.
+16. Take screenshots if the lab submission requires evidence.
+
+END OF EXPANDED MANUAL
